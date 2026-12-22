@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunpetal Grand Prix — a tiny kart racer</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #2e5c2a;
+    font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  }
+  #game { display: block; width: 100vw; height: 100vh; cursor: pointer; }
+  #fallback {
+    position: fixed; inset: auto 12px 12px 12px; color: #fff6dd;
+    font-size: 14px; text-align: center; pointer-events: none;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+  }
+</style>
+</head>
+<body>
+<canvas id="game" width="1152" height="810"></canvas>
+<div id="fallback">Sunpetal Grand Prix — press Enter to race. Arrows/WASD drive, Shift drifts, E uses an item.</div>
+<script src="src/track.js"></script>
+<script src="src/karts.js"></script>
+<script src="src/items.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+<script>
+  // The hint bar is only for the first paint; the canvas HUD takes over.
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      var el = document.getElementById('fallback');
+      if (el) el.remove();
+    }, 400);
+  });
+</script>
+</body>
+</html>
